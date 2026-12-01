@@ -1,0 +1,18 @@
+{
+  "monitor_index": 1,
+  "capture_fps": 4,
+  "hud": {
+    "health_roi": null,
+    "mana_roi": null,
+    "min_color_pixels": 80
+  },
+  "actions": {
+    "enabled": false,
+    "health_threshold": 0.30,
+    "mana_threshold": 0.18,
+    "health_key": "1",
+    "mana_key": "2",
+    "cooldown_seconds": 2.0,
+    "allowed_keys": ["1", "2"]
+  }
+}
