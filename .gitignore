@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.env
+
+# Local gameplay data — never publish captures or input traces
+data/
+logs/
+*.sqlite
+*.sqlite3
+*.db
+*.jpg
+*.jpeg
+*.png
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
