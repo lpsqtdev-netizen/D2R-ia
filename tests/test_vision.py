@@ -13,7 +13,8 @@ class VisionSummaryTests(unittest.TestCase):
         self.assertEqual(result["enemy_count"], 2)
         self.assertTrue(result["boss_visible"])
         self.assertTrue(result["loot_visible"])
-        self.assertEqual(result["loot_score"], 0.95)
+        self.assertIsNone(result["loot_score"])
+        self.assertEqual(result["loot_confidence"], 0.95)
         self.assertGreater(result["confidence"], 0.8)
 
     def test_empty_detections_are_not_assumed_safe(self):
