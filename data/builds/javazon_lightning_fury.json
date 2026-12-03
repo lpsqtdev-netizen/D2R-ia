@@ -7,20 +7,30 @@
   "assumptions": [
     "Build archetype based on public Lightning Fury Amazon guides.",
     "Exact skill point allocation, gear, mercenary, resistances and breakpoints are intentionally not assumed.",
-    "The profile describes skill roles, not a guarantee of damage or immunity breaking."
+    "The profile describes skill roles, not a guarantee of damage or immunity breaking.",
+    "Patch 2.4 removed the Lightning Fury synergy from Power Strike, Charged Strike and Lightning Strike; these are not treated as Lightning Fury synergies."
   ],
-  "damage_types": ["lightning", "physical"],
+  "damage_types": [
+    "lightning",
+    "physical"
+  ],
   "skills": {
     "lightning_fury": {
       "role": "primary_area",
       "target": "groups",
-      "damage_type": ["lightning", "physical"],
+      "damage_type": [
+        "lightning",
+        "physical"
+      ],
       "notes": "Primary pack-clearing skill. Effectiveness improves against clustered packs and with projectile pierce."
     },
     "charged_strike": {
       "role": "single_target",
       "target": "bosses",
-      "damage_type": ["lightning", "physical"],
+      "damage_type": [
+        "lightning",
+        "physical"
+      ],
       "notes": "Primary single-target option against bosses and durable targets."
     },
     "pierce": {
@@ -30,22 +40,28 @@
       "notes": "Allows javelins to pass through targets and can multiply Lightning Fury pack coverage."
     },
     "lightning_bolt": {
-      "role": "synergy",
+      "role": "related_melee_lightning_skill",
       "target": "skill_scaling",
-      "damage_type": ["lightning"],
-      "notes": "Lightning Fury synergy; actual skill level is character-dependent."
+      "damage_type": [
+        "lightning"
+      ],
+      "notes": "Not a Lightning Fury synergy in D2R after Patch 2.4; listed only as a related skill in the Javelin and Spear tree."
     },
     "power_strike": {
-      "role": "synergy",
+      "role": "related_melee_lightning_skill",
       "target": "skill_scaling",
-      "damage_type": ["lightning"],
-      "notes": "Lightning Fury synergy; actual skill level is character-dependent."
+      "damage_type": [
+        "lightning"
+      ],
+      "notes": "Not a Lightning Fury synergy in D2R after Patch 2.4; listed only as a related skill in the Javelin and Spear tree."
     },
     "lightning_strike": {
-      "role": "synergy_or_alternative",
+      "role": "related_melee_lightning_skill",
       "target": "skill_scaling",
-      "damage_type": ["lightning"],
-      "notes": "Related lightning skill; exact allocation depends on guide variant."
+      "damage_type": [
+        "lightning"
+      ],
+      "notes": "Not a Lightning Fury synergy in D2R after Patch 2.4; listed only as a related skill in the Javelin and Spear tree."
     },
     "valkyrie": {
       "role": "defense",
@@ -68,7 +84,9 @@
     "jab": {
       "role": "fallback",
       "target": "lightning_immune_single_target",
-      "damage_type": ["physical"],
+      "damage_type": [
+        "physical"
+      ],
       "notes": "Physical fallback; effectiveness depends on weapon and character configuration."
     }
   },
@@ -91,6 +109,7 @@
   "references": [
     "https://maxroll.gg/d2/guides/lightning-fury-amazon-guide",
     "https://www.diablobytes.com/d2-resurrected/builds/lightning-javazon/",
-    "https://www.wowhead.com/diablo-2/guide/best-farming-run-locations"
+    "https://www.wowhead.com/diablo-2/guide/best-farming-run-locations",
+    "https://news.blizzard.com/en-gb/article/23788293/diablo-ii-resurrected-patch-2-4-ladder-now-live"
   ]
 }
