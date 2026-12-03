@@ -120,7 +120,21 @@ Les tests couvrent les actions désactivées, les mesures incertaines, l'absence
 - `data/observations.sqlite3` : observations et événements du collecteur ;
 - `data/samples/` : captures d'apprentissage.
 
-Le dossier `data/`, les captures et les bases sont exclus de Git. Vérifie toujours le contenu de l'écran capturé avant de lancer une session.
+Les données runtime (configuration personnelle, captures et bases SQLite) restent locales et ignorées par Git. Les fichiers de connaissances versionnés (`data/builds/`, `data/areas/`) sont au contraire publiés dans le dépôt. Vérifie toujours le contenu de l'écran capturé avant de lancer une session.
+
+## Moteur de farming Javazon (première version)
+
+Le dépôt contient un profil de build générique Lightning Fury Javazon et un classement explicable des zones :
+
+```powershell
+python -m d2r_agent.farming
+python -m d2r_agent.farming --objective runes
+python -m d2r_agent.farming --objective xp
+python -m d2r_agent.farming --objective loot
+python -m d2r_agent.farming --json
+```
+
+La base ne suppose aucun équipement, mercenaire, Sunder Charm, Infinity ou breakpoint particulier. Les scores de zones sont des heuristiques qualitatives de départ, pas des probabilités de drop ni des données live. Voir [docs/FARMING_ENGINE.md](docs/FARMING_ENGINE.md) et [docs/RESEARCH_D2R.md](docs/RESEARCH_D2R.md).
 
 ## Feuille de route
 
