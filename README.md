@@ -56,7 +56,7 @@ pip install -r requirements.txt
 python main.py
 ```
 
-Le collecteur conserve les deux modes : « Observer seulement » et « Apprendre de mon gameplay ». En mode apprentissage, les événements clavier/souris sont enregistrés uniquement lorsque Diablo II est la fenêtre active.
+Le collecteur conserve les deux modes : « Observer seulement » et « Apprendre de mon gameplay ». En mode apprentissage, les images de la fenêtre du jeu sont enregistrées à 4 images/seconde par défaut ; toutes les pressions/relâchements de touches et tous les clics sont journalisés, et les mouvements de souris sont échantillonnés à 20 Hz. Les événements et images ne sont conservés que lorsque Diablo II est la fenêtre active. Les captures sont recadrées sur la fenêtre du jeu. Les données restent locales dans `data/`.
 
 ## Lancer l'agent V1
 
@@ -117,8 +117,10 @@ Les tests couvrent les actions désactivées, les mesures incertaines, l'absence
 ## Données et confidentialité
 
 - `data/agent_config.json` : configuration locale et calibration HUD ;
-- `data/observations.sqlite3` : observations et événements du collecteur ;
-- `data/samples/` : captures d'apprentissage.
+- `data/observations.sqlite3` : observations horodatées et événements clavier/souris ;
+- `data/samples/` : captures d'écran horodatées de la fenêtre du jeu.
+
+Le mode « Apprendre de mon gameplay » constitue une collecte de démonstrations (imitation supervisée), pas un entraînement automatique en direct : le modèle ne modifie pas encore ses paramètres pendant que tu joues. Les captures et actions sont synchronisées par leurs horodatages pour permettre une phase d'entraînement ultérieure.
 
 Les données runtime (configuration personnelle, captures et bases SQLite) restent locales et ignorées par Git. Les fichiers de connaissances versionnés (`data/builds/`, `data/areas/`) sont au contraire publiés dans le dépôt. Vérifie toujours le contenu de l'écran capturé avant de lancer une session.
 
