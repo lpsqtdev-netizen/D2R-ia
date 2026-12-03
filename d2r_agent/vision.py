@@ -91,6 +91,8 @@ def detections_summary(detections, frame_shape):
         "nearest_enemy": min(distances) if distances else None,
         "boss_visible": bool(bosses),
         "loot_visible": bool(items),
-        "loot_score": max((d.confidence for d in items), default=None),
+        # Detection confidence is not item value. Loot valuation needs a separate classifier.
+        "loot_score": None,
+        "loot_confidence": max((d.confidence for d in items), default=0.0),
         "confidence": min((d.confidence for d in detections), default=0.0),
     }
