@@ -1,0 +1,13 @@
+# Copy to configs/d2r_dataset.yaml and adjust paths if needed.
+path: ../data/dataset
+train: images/train
+val: images/val
+
+names:
+  0: monster
+  1: boss
+  2: item
+  3: player
+  4: npc
+  5: portal
+  6: hazard
