@@ -1,0 +1,96 @@
+{
+  "id": "amazon_lightning_fury",
+  "name": "Amazon — Lightning Fury Javazon",
+  "game": "Diablo II: Resurrected",
+  "profile_status": "guide_baseline",
+  "character_level_reference": 90,
+  "assumptions": [
+    "Build archetype based on public Lightning Fury Amazon guides.",
+    "Exact skill point allocation, gear, mercenary, resistances and breakpoints are intentionally not assumed.",
+    "The profile describes skill roles, not a guarantee of damage or immunity breaking."
+  ],
+  "damage_types": ["lightning", "physical"],
+  "skills": {
+    "lightning_fury": {
+      "role": "primary_area",
+      "target": "groups",
+      "damage_type": ["lightning", "physical"],
+      "notes": "Primary pack-clearing skill. Effectiveness improves against clustered packs and with projectile pierce."
+    },
+    "charged_strike": {
+      "role": "single_target",
+      "target": "bosses",
+      "damage_type": ["lightning", "physical"],
+      "notes": "Primary single-target option against bosses and durable targets."
+    },
+    "pierce": {
+      "role": "passive_support",
+      "target": "projectile_repeats",
+      "damage_type": [],
+      "notes": "Allows javelins to pass through targets and can multiply Lightning Fury pack coverage."
+    },
+    "lightning_bolt": {
+      "role": "synergy",
+      "target": "skill_scaling",
+      "damage_type": ["lightning"],
+      "notes": "Lightning Fury synergy; actual skill level is character-dependent."
+    },
+    "power_strike": {
+      "role": "synergy",
+      "target": "skill_scaling",
+      "damage_type": ["lightning"],
+      "notes": "Lightning Fury synergy; actual skill level is character-dependent."
+    },
+    "lightning_strike": {
+      "role": "synergy_or_alternative",
+      "target": "skill_scaling",
+      "damage_type": ["lightning"],
+      "notes": "Related lightning skill; exact allocation depends on guide variant."
+    },
+    "valkyrie": {
+      "role": "defense",
+      "target": "distraction_and_survivability",
+      "damage_type": [],
+      "notes": "Optional defensive summon; do not assume it is active."
+    },
+    "decoy": {
+      "role": "defense",
+      "target": "aggro_control",
+      "damage_type": [],
+      "notes": "Can redirect enemy attention and create safer attack windows."
+    },
+    "slow_missiles": {
+      "role": "defense",
+      "target": "ranged_enemy_control",
+      "damage_type": [],
+      "notes": "Situational tool against dangerous ranged packs."
+    },
+    "jab": {
+      "role": "fallback",
+      "target": "lightning_immune_single_target",
+      "damage_type": ["physical"],
+      "notes": "Physical fallback; effectiveness depends on weapon and character configuration."
+    }
+  },
+  "decision_rules": {
+    "pack_clear_skill": "lightning_fury",
+    "boss_skill": "charged_strike",
+    "grouping_value": "high",
+    "pierce_value": "high",
+    "lightning_immunity_policy": "avoid_or_skip_unless_verified_countermeasure",
+    "never_assume": [
+      "Infinity mercenary",
+      "Sunder Charm",
+      "Lower Resist charges",
+      "specific IAS/FCR breakpoint",
+      "specific pierce percentage",
+      "specific damage value",
+      "specific resistance value"
+    ]
+  },
+  "references": [
+    "https://maxroll.gg/d2/guides/lightning-fury-amazon-guide",
+    "https://www.diablobytes.com/d2-resurrected/builds/lightning-javazon/",
+    "https://www.wowhead.com/diablo-2/guide/best-farming-run-locations"
+  ]
+}
