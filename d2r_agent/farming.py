@@ -37,8 +37,12 @@ def score_area(area, objective="general"):
         raw += contribution
         if contribution > 0:
             reasons.append((contribution, field, value))
-    # Scores are normalized to 0..100; risk is a penalty.
-    score = max(0.0, min(100.0, raw / 5.0 * 100.0))
+    # Normalize against the theoretical minimum/maximum for this objective.
+    # This keeps the display genuinely on a 0..100 scale despite negative risk weights.
+    minimum = sum((1.0 if weight > 0 else 5.0) * weight for weight in weights.values())
+    maximum = sum((5.0 if weight > 0 else 1.0) * weight for weight in weights.values())
+    score = 100.0 * (raw - minimum) / (maximum - minimum) if maximum > minimum else 0.0
+    score = max(0.0, min(100.0, score))
     reasons.sort(reverse=True)
     return {
         "id": area["id"],
