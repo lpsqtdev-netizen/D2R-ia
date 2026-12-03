@@ -10,6 +10,8 @@ class FarmingTests(unittest.TestCase):
         self.assertEqual(build["id"], areas["profile_id"])
         self.assertEqual(build["skills"]["lightning_fury"]["role"], "primary_area")
         self.assertEqual(build["skills"]["charged_strike"]["role"], "single_target")
+        self.assertNotEqual(build["skills"]["lightning_strike"]["role"], "synergy")
+        self.assertNotEqual(build["skills"]["power_strike"]["role"], "synergy")
 
     def test_all_objectives_return_sorted_areas(self):
         for objective in WEIGHTS:
