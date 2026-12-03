@@ -25,3 +25,8 @@ logs/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local model training outputs and personal dataset config
+runs/
+*.pt
+configs/d2r_dataset.yaml
