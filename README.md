@@ -122,6 +122,16 @@ Les tests couvrent les actions désactivées, les mesures incertaines, l'absence
 
 Les données runtime (configuration personnelle, captures et bases SQLite) restent locales et ignorées par Git. Les fichiers de connaissances versionnés (`data/builds/`, `data/areas/`) sont au contraire publiés dans le dépôt. Vérifie toujours le contenu de l'écran capturé avant de lancer une session.
 
+## Reconnaissance visuelle depuis les screenshots
+
+Le projet utilise uniquement la capture d'écran. Il ne lit pas les fichiers du jeu ni sa mémoire. Pour constituer un jeu d'images :
+
+```powershell
+python -m d2r_agent.dataset
+```
+
+F8 capture l'écran lorsque D2R est au premier plan ; Échap arrête la collecte. Le guide [docs/VISION_FROM_SCREENSHOTS.md](docs/VISION_FROM_SCREENSHOTS.md) explique l'annotation YOLO et l'entraînement d'un modèle local. L'inférence optionnelle est dans `d2r_agent/vision.py` et nécessite `pip install -r requirements-vision.txt`.
+
 ## Cerveau tactique Javazon (première étape)
 
 Le premier moteur de décisions pratiques est ajouté dans `d2r_agent/tactics.py`. Il applique les priorités suivantes : survie, potions, Hit and Run, Lightning Fury sur les groupes, Charged Strike sur les cibles isolées/boss, butin intéressant puis exploration.
