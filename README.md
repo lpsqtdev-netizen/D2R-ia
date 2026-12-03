@@ -56,7 +56,7 @@ pip install -r requirements.txt
 python main.py
 ```
 
-Le collecteur conserve les deux modes : « Observer seulement » et « Apprendre de mon gameplay ». En mode apprentissage, les événements clavier/souris sont enregistrés uniquement lorsque Diablo II est la fenêtre active.
+Le collecteur conserve les deux modes : « Observer seulement » et « Apprendre de mon gameplay ». En mode apprentissage, les images de la fenêtre du jeu sont enregistrées à 4 images/seconde par défaut ; toutes les pressions/relâchements de touches et tous les clics sont journalisés, et les mouvements de souris sont échantillonnés à 20 Hz. Les événements et images ne sont conservés que lorsque Diablo II est la fenêtre active. Les captures sont recadrées sur la fenêtre du jeu. Les données restent locales dans `data/`.
 
 ## Lancer l'agent V1
 
@@ -117,19 +117,58 @@ Les tests couvrent les actions désactivées, les mesures incertaines, l'absence
 ## Données et confidentialité
 
 - `data/agent_config.json` : configuration locale et calibration HUD ;
-- `data/observations.sqlite3` : observations et événements du collecteur ;
-- `data/samples/` : captures d'apprentissage.
+- `data/observations.sqlite3` : observations horodatées et événements clavier/souris ;
+- `data/samples/` : captures d'écran horodatées de la fenêtre du jeu.
 
-Le dossier `data/`, les captures et les bases sont exclus de Git. Vérifie toujours le contenu de l'écran capturé avant de lancer une session.
+Le mode « Apprendre de mon gameplay » constitue une collecte de démonstrations (imitation supervisée), pas un entraînement automatique en direct : le modèle ne modifie pas encore ses paramètres pendant que tu joues. Les captures et actions sont synchronisées par leurs horodatages pour permettre une phase d'entraînement ultérieure.
+
+Les données runtime (configuration personnelle, captures et bases SQLite) restent locales et ignorées par Git. Les fichiers de connaissances versionnés (`data/builds/`, `data/areas/`) sont au contraire publiés dans le dépôt. Vérifie toujours le contenu de l'écran capturé avant de lancer une session.
+
+## Reconnaissance visuelle depuis les screenshots
+
+Le projet utilise uniquement la capture d'écran. Il ne lit pas les fichiers du jeu ni sa mémoire. Pour constituer un jeu d'images :
+
+```powershell
+python -m d2r_agent.dataset
+```
+
+F8 capture l'écran lorsque D2R est au premier plan ; Échap arrête la collecte. Le guide [docs/VISION_FROM_SCREENSHOTS.md](docs/VISION_FROM_SCREENSHOTS.md) explique l'annotation YOLO et l'entraînement d'un modèle local. L'inférence optionnelle est dans `d2r_agent/vision.py` et nécessite `pip install -r requirements-vision.txt`.
+
+## Cerveau tactique Javazon (première étape)
+
+Le premier moteur de décisions pratiques est ajouté dans `d2r_agent/tactics.py`. Il applique les priorités suivantes : survie, potions, Hit and Run, Lightning Fury sur les groupes, Charged Strike sur les cibles isolées/boss, butin intéressant puis exploration.
+
+Cette politique est testée indépendamment de la capture d'écran. La reconnaissance visuelle des monstres, objets et chemins reste à brancher : l'agent n'est donc pas encore autonome en jeu. Voir [docs/PLAY_LOOP.md](docs/PLAY_LOOP.md).
+
+Lancer les tests :
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+## Moteur de farming Javazon (première version)
+
+Le dépôt contient un profil de build générique Lightning Fury Javazon et un classement explicable des zones :
+
+```powershell
+python -m d2r_agent.farming
+python -m d2r_agent.farming --objective runes
+python -m d2r_agent.farming --objective xp
+python -m d2r_agent.farming --objective loot
+python -m d2r_agent.farming --json
+```
+
+La base ne suppose aucun équipement, mercenaire, Sunder Charm, Infinity ou breakpoint particulier. Les scores de zones sont des heuristiques qualitatives de départ, pas des probabilités de drop ni des données live. Voir [docs/FARMING_ENGINE.md](docs/FARMING_ENGINE.md) et [docs/RESEARCH_D2R.md](docs/RESEARCH_D2R.md).
 
 ## Feuille de route
 
 - [x] V0.1–V0.3 : capture, interface et collecte synchronisée des inputs
 - [x] V1.0 : perception HUD calibrable, décisions de potions supervisées, garde-fous et tests
-- [ ] V1.1 : outil de calibration visuelle des ROI et diagnostic de confiance
-- [ ] V1.2 : reconnaissance des éléments HUD (compétences, expérience, effets) et OCR optionnel
-- [ ] V1.3 : détection d'objets/monstres via modèle local entraînable et jeu de données annoté
-- [ ] V2.0 : planification tactique et actions plus riches, toujours testées et contrôlées
+- [x] Première politique tactique : survie, potions, choix LF/CS, Hit and Run, butin/exploration (tests unitaires)
+- [ ] Perception visuelle : reconnaître monstres, objets, joueur et zones à l'écran
+- [ ] Contrôle de jeu : déplacement et compétences avec vérification du résultat
+- [ ] Gestion du butin : ramassage, identification, inventaire et coffre
+- [ ] Farming autonome : enchaîner plusieurs zones et reprendre après un retour en ville
 
 ## Licence
 

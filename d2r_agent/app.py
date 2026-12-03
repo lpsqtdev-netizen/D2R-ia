@@ -11,6 +11,7 @@ from .observer import ScreenObserver
 from .vision import VisionEngine
 from .storage import ObservationStore
 from .input_recorder import GameInputRecorder
+from .focus import get_game_window
 
 class AgentApp:
     def __init__(self, root):
@@ -59,8 +60,8 @@ class AgentApp:
         ttk.Label(outer, textvariable=self.counter).pack(anchor="w", pady=(5, 0))
 
         privacy = (
-            "Confidentialité : les hooks clavier/souris ne sont enregistrés que lorsque "
-            "Diablo II est la fenêtre active (titre contenant « Diablo II » ou processus D2R.exe). "
+            "Confidentialité : seules les images de la fenêtre Diablo II sont conservées. "
+            "Touches, clics et mouvements souris ne sont enregistrés que lorsque le jeu est au premier plan. "
             "Hors du jeu, les événements sont ignorés. Les données restent sur ce PC."
         )
         ttk.Label(outer, text=privacy, wraplength=560, foreground="#555").pack(anchor="w", pady=(12, 5))
@@ -76,7 +77,7 @@ class AgentApp:
                 "Enregistrement des inputs",
                 "Pendant cette session, l'agent écoutera les événements clavier/souris, "
                 "mais ne les enregistrera que si Diablo II est la fenêtre active. "
-                "Les mouvements de souris seront échantillonnés à 10 Hz. Continuer ?"
+                "Les images du jeu seront enregistrées à 4 images/seconde et les mouvements de souris à 20 Hz. Toutes les touches et tous les clics seront enregistrés pendant que le jeu est au premier plan. Continuer ?"
             )
             if not ok:
                 return
@@ -115,7 +116,22 @@ class AgentApp:
             last_sample = 0.0
             while not self.stop_event.is_set():
                 start = time.perf_counter()
-                frame = observer.capture()
+                window = get_game_window()
+                if not window:
+                    time.sleep(0.10)
+                    continue
+
+                screen = observer.capture()
+                left, top, right, bottom = window["rect"]
+                monitor = observer.monitor
+                x1 = max(0, left - monitor["left"])
+                y1 = max(0, top - monitor["top"])
+                x2 = min(screen.shape[1], right - monitor["left"])
+                y2 = min(screen.shape[0], bottom - monitor["top"])
+                if x2 <= x1 or y2 <= y1:
+                    time.sleep(0.10)
+                    continue
+                frame = screen[y1:y2, x1:x2].copy()
                 metrics = vision.analyze(frame)
                 self.frames += 1
                 image_path = None
