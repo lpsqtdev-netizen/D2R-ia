@@ -122,6 +122,18 @@ Les tests couvrent les actions désactivées, les mesures incertaines, l'absence
 
 Les données runtime (configuration personnelle, captures et bases SQLite) restent locales et ignorées par Git. Les fichiers de connaissances versionnés (`data/builds/`, `data/areas/`) sont au contraire publiés dans le dépôt. Vérifie toujours le contenu de l'écran capturé avant de lancer une session.
 
+## Cerveau tactique Javazon (première étape)
+
+Le premier moteur de décisions pratiques est ajouté dans `d2r_agent/tactics.py`. Il applique les priorités suivantes : survie, potions, Hit and Run, Lightning Fury sur les groupes, Charged Strike sur les cibles isolées/boss, butin intéressant puis exploration.
+
+Cette politique est testée indépendamment de la capture d'écran. La reconnaissance visuelle des monstres, objets et chemins reste à brancher : l'agent n'est donc pas encore autonome en jeu. Voir [docs/PLAY_LOOP.md](docs/PLAY_LOOP.md).
+
+Lancer les tests :
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
 ## Moteur de farming Javazon (première version)
 
 Le dépôt contient un profil de build générique Lightning Fury Javazon et un classement explicable des zones :
@@ -140,10 +152,11 @@ La base ne suppose aucun équipement, mercenaire, Sunder Charm, Infinity ou brea
 
 - [x] V0.1–V0.3 : capture, interface et collecte synchronisée des inputs
 - [x] V1.0 : perception HUD calibrable, décisions de potions supervisées, garde-fous et tests
-- [ ] V1.1 : outil de calibration visuelle des ROI et diagnostic de confiance
-- [ ] V1.2 : reconnaissance des éléments HUD (compétences, expérience, effets) et OCR optionnel
-- [ ] V1.3 : détection d'objets/monstres via modèle local entraînable et jeu de données annoté
-- [ ] V2.0 : planification tactique et actions plus riches, toujours testées et contrôlées
+- [x] Première politique tactique : survie, potions, choix LF/CS, Hit and Run, butin/exploration (tests unitaires)
+- [ ] Perception visuelle : reconnaître monstres, objets, joueur et zones à l'écran
+- [ ] Contrôle de jeu : déplacement et compétences avec vérification du résultat
+- [ ] Gestion du butin : ramassage, identification, inventaire et coffre
+- [ ] Farming autonome : enchaîner plusieurs zones et reprendre après un retour en ville
 
 ## Licence
 
