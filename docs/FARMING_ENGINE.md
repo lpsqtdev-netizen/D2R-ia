@@ -22,7 +22,7 @@ python -m unittest discover -s tests -v
 - Lightning Fury : nettoyage de groupes, valeur élevée avec densité et pierce.
 - Charged Strike : cible unique / boss.
 - Pierce : support de traversée et de répétition des impacts.
-- Lightning Bolt / Power Strike / Lightning Strike : compétences de synergie selon le build guide.
+- Lightning Bolt / Power Strike / Lightning Strike : compétences liées de l'arbre Javelin and Spear, mais **pas des synergies de Lightning Fury depuis le patch 2.4**. Le modèle ne les traite donc pas comme telles.
 - Valkyrie / Decoy / Slow Missiles : outils défensifs situationnels.
 - Jab : solution physique de secours, non présumée suffisante contre toute immunité.
 
@@ -54,3 +54,6 @@ Secret Cow Level, Arcane Sanctuary, The Pit, Chaos Sanctuary, Worldstone Keep / 
 ## Limites / suite
 
 La prochaine itération doit remplacer les scores qualitatifs par des données exactes et versionnées : tables des monstres, résistances, area levels, terror zone rules et drop tables. Elle doit également apprendre les temps de run observés et laisser le joueur choisir l'objectif de farm. Aucun input au jeu n'est déclenché par ce module.
+
+
+Le retrait des synergies Lightning Fury de Power Strike, Charged Strike et Lightning Strike est confirmé par les notes officielles du patch 2.4 : https://news.blizzard.com/en-gb/article/23788293/diablo-ii-resurrected-patch-2-4-ladder-now-live
