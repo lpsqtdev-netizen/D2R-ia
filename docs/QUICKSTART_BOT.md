@@ -1,17 +1,8 @@
-# Démarrage rapide — bot visuel D2R
+# Démarrage rapide — D2R-IA
 
-## Objectif de cette première étape
+## 1. Installation (Windows 10/11)
 
-Lancer un observateur local qui récupère les pixels de la fenêtre Diablo II:
-Resurrected lorsqu'elle est au premier plan, puis affiche la capture et quelques
-mesures OpenCV. Cette étape valide la capture avant d'autoriser la moindre action.
-
-**Ce mode n'envoie aucune touche et aucun clic au jeu.** Il ne lit ni la mémoire
-du processus, ni les fichiers du jeu, et n'utilise ni injection, ni DLL, ni réseau.
-
-## Installation (Windows)
-
-Python 3.11 est recommandé.
+Installe Python 3.11 (64 bits), coche l'ajout de Python au PATH, puis ouvre PowerShell dans le dossier du dépôt :
 
 ```powershell
 py -3.11 -m venv .venv
@@ -20,40 +11,58 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## Lancer l'observation
+Si PowerShell bloque l'activation de l'environnement, utilise cette commande pour la session en cours :
 
-Démarre D2R en mode fenêtré ou sans bordure, puis place le jeu au premier plan.
-Dans le dossier du projet :
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+## 2. Vérifier la capture seule (aucune touche envoyée)
+
+Lance Diablo II: Resurrected en mode fenêtré ou sans bordure. Place le jeu au premier plan, puis :
 
 ```powershell
 python -m d2r_agent.bot
 ```
 
-Options disponibles :
+La fenêtre de prévisualisation doit montrer le jeu. Q ou Échap ferme l'observateur. Cette commande n'envoie aucune touche au jeu.
+
+## 3. Calibrer les orbes
+
+Toujours avec D2R au premier plan :
 
 ```powershell
-python -m d2r_agent.bot --fps 5
-python -m d2r_agent.bot --fps 10 --preview-scale 0.75
+python -m d2r_agent.agent --calibrate
 ```
 
-Appuie sur Q ou Échap dans la fenêtre de prévisualisation pour quitter.
-Si le jeu n'est pas au premier plan, le programme affiche un écran d'attente et
-n'effectue pas de capture d'une autre application.
+Une image de la fenêtre du jeu s'ouvre. Sélectionne à la souris la zone colorée de l'orbe de vie, valide avec Entrée, puis fais la même chose pour le mana. Échap annule une sélection. La calibration est sauvegardée dans `data/agent_config.json`.
 
-## Ce que cette étape valide
+Conseils :
+- sélectionne la zone intérieure colorée de l'orbe, sans le cadre décoratif ;
+- évite d'inclure les chiffres, les boutons ou le décor ;
+- garde la même résolution et la même disposition HUD après calibration.
 
-- détection de la fenêtre D2R active ;
-- capture de son rectangle à l'écran avec MSS ;
-- affichage OpenCV de l'image réellement observée ;
-- mesure basique des changements entre deux images.
+## 4. Tester les mesures en mode observation
 
-Les mesures ne reconnaissent pas encore les monstres, les objets ou les chemins.
-La prochaine étape consiste à ajouter des détecteurs visuels déterministes et
-calibrables, puis à afficher leurs résultats sans activer les commandes.
+```powershell
+python -m d2r_agent.agent
+```
 
-## Sécurité et limites
+Le terminal affiche les estimations de vie et de mana. Fais varier les orbes (sans te mettre en danger) et vérifie que les valeurs suivent leur remplissage. Si une valeur reste `n/a`, recommence la calibration. La capture est limitée au rectangle de la fenêtre D2R lorsqu'elle est au premier plan.
 
-Le programme est volontairement en observation seule. Ne pas considérer les
-mesures de changement d'image comme une détection d'ennemi ou comme une preuve
-qu'une zone est sûre. Les actions de jeu ne seront ajoutées qu'après validation
-de la capture et avec un mode test désactivé par défaut.
+Arrêt : Ctrl+C dans le terminal.
+
+## 5. Tests automatiques hors jeu
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Ces tests valident la logique de décision, pas la reconnaissance réelle de ton HUD.
+
+## Sécurité — ne pas activer les commandes pour ce premier essai
+
+Les actions sont désactivées par défaut. **Ne lance pas `--arm` pour ce premier test.** La calibration et le mode observation ne pressent aucune touche et ne cliquent pas dans le jeu.
+
+Le moteur actuel sait uniquement estimer les orbes et tester la politique de potions. Il ne reconnaît pas encore les monstres, ne lance pas Lightning Fury ou Charged Strike et ne fait pas de farming autonome. Aucune lecture mémoire, injection, DLL ou accès aux fichiers internes du jeu n'est utilisé.
