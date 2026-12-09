@@ -1,6 +1,18 @@
 # D2R-IA
 
-Agent local expérimental pour **Diablo II: Resurrected**. Le projet évolue d'un collecteur d'observations vers un agent supervisé, fondé sur la perception de l'écran et des décisions explicables.
+Bot local expérimental pour **Diablo II: Resurrected**, piloté uniquement à partir des pixels visibles à l'écran et de commandes clavier/souris standards. L'objectif actuel est un bot déterministe Python/OpenCV pour une Javazon Lightning Fury, sans apprentissage automatique ni accès interne au jeu.
+
+**Règle technique non négociable :** aucune lecture mémoire, injection, DLL, interception réseau ou lecture des fichiers internes du jeu. La capture passe par MSS/OpenCV et les futures actions passeront par des entrées utilisateur classiques.
+
+## Nouveau point d'entrée — observation visuelle
+
+La nouvelle boucle d'observation seule est disponible :
+
+```powershell
+python -m d2r_agent.bot
+```
+
+Elle capture uniquement la fenêtre D2R au premier plan et affiche les images avec quelques métriques OpenCV. Elle n'envoie aucune action au jeu. Voir [le guide de démarrage rapide](docs/QUICKSTART_BOT.md).
 
 ## État du projet — V1.0
 
