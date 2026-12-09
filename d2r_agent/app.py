@@ -128,7 +128,7 @@ class AgentApp:
         preview_box.pack(fill="both", expand=True)
         self.preview = tk.Canvas(preview_box, bg="#17191d", highlightthickness=0)
         self.preview.pack(fill="both", expand=True)
-        ttk.Label(self.home, text="Astuce : D2R doit être en mode fenêtré ou sans bordure et au premier plan.",
+        ttk.Label(self.home, text="Astuce : laisse D2R visible en mode fenêtré ou sans bordure et place cette interface dans un coin qui ne masque pas les orbes.",
                   foreground="#666").pack(anchor="w", pady=(8, 0))
 
     def _build_calibration(self):
@@ -159,12 +159,12 @@ class AgentApp:
         text = (
             "PARCOURS DE TEST\n\n"
             "1. Lance Diablo II: Resurrected en mode fenêtré ou sans bordure.\n"
-            "2. Clique sur « Démarrer l'observation ». La fenêtre du jeu doit être au premier plan.\n"
+            "2. Clique sur « Démarrer l'observation ». Le jeu doit être visible à l'écran ; tu peux garder l'interface dans un coin.\n"
             "3. Ouvre « Calibration HUD », puis sélectionne l'intérieur coloré de l'orbe de vie et de mana.\n"
             "4. Reviens au tableau de bord : les estimations s'affichent en direct. Fais varier les orbes et vérifie les valeurs.\n"
             "5. Clique sur « Arrêter » pour terminer.\n\n"
             "DÉPANNAGE\n"
-            "• « Jeu non détecté » : vérifie que D2R est au premier plan et que son titre de fenêtre contient Diablo II.\n"
+            "• « Jeu non détecté » : vérifie que D2R est ouvert, visible et que son titre contient Diablo II.\n"
             "• Vie/Mana « n/a » : recommence la calibration en visant uniquement la zone colorée de l'orbe.\n"
             "• Image noire : désactive le plein écran exclusif et utilise le mode fenêtré/sans bordure.\n\n"
             "LIMITES ACTUELLES\n"
