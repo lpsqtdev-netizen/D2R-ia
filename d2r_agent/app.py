@@ -12,7 +12,7 @@ import cv2
 from PIL import Image, ImageTk
 
 from .observer import ScreenObserver
-from .focus import get_game_window
+from .focus import get_game_window_any
 from .hud import HUDPerception
 from .agent import DEFAULT_CONFIG
 
@@ -42,8 +42,8 @@ class AgentApp:
     def __init__(self, root):
         self.root = root
         self.root.title("D2R-IA | Assistant de test")
-        self.root.geometry("1120x760")
-        self.root.minsize(900, 650)
+        self.root.geometry("800x560+30+30")
+        self.root.minsize(700, 500)
         self.cfg = load_ui_config()
         self.stop_event = threading.Event()
         self.worker = None
@@ -197,14 +197,13 @@ class AgentApp:
         observer = None
         try:
             observer = ScreenObserver(int(self.cfg.get("monitor_index", 1)))
-            perception = HUDPerception(self.cfg["hud"])
             fps = max(1, min(10, int(self.cfg.get("capture_fps", 4))))
             while not self.stop_event.is_set():
                 started = time.perf_counter()
-                window = get_game_window()
+                window = get_game_window_any()
                 if window:
                     frame = observer.capture(window["rect"])
-                    hud = perception.analyze(frame)
+                    hud = HUDPerception(self.cfg["hud"]).analyze(frame)
                     with self.lock:
                         self.latest_frame = frame
                         self.latest_hud = hud
@@ -253,7 +252,8 @@ class AgentApp:
             self.mana_var.set("Mana : —")
         if frame is not None:
             self.draw_frame(frame, self.preview, calibration=False)
-            self.draw_frame(frame, self.cal_preview, calibration=True)
+            if not self.calibration_kind:
+                self.draw_frame(frame, self.cal_preview, calibration=True)
         if error:
             self.status_var.set("Erreur : " + error)
             self.stop_event.set()
@@ -298,6 +298,10 @@ class AgentApp:
             return
         self.calibration_kind = kind
         self.drag_start = None
+        with self.lock:
+            calibration_frame = None if self.latest_frame is None else self.latest_frame.copy()
+        if calibration_frame is not None:
+            self.draw_frame(calibration_frame, self.cal_preview, calibration=True)
         self.cal_note.set(f"Trace un rectangle autour de l'intérieur coloré de l'orbe de {kind}.")
         self.tabs.select(self.calibration)
 
