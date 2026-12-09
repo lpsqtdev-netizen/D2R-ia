@@ -7,7 +7,11 @@ venv/
 .env
 
 # Local gameplay data — never publish captures or input traces
-data/
+data/*
+!data/builds/
+!data/areas/
+!data/builds/*.json
+!data/areas/*.json
 logs/
 *.sqlite
 *.sqlite3
@@ -21,3 +25,8 @@ logs/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local model training outputs and personal dataset config
+runs/
+*.pt
+configs/d2r_dataset.yaml

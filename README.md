@@ -1,136 +1,42 @@
 # D2R-IA
 
-Agent local expérimental pour **Diablo II: Resurrected**. Le projet évolue d'un collecteur d'observations vers un agent supervisé, fondé sur la perception de l'écran et des décisions explicables.
+Bot local expérimental pour **Diablo II: Resurrected**, piloté uniquement à partir des pixels visibles à l'écran et, pour les étapes futures, par des entrées utilisateur standards.
 
-## État du projet — V1.0
+## Interface Windows (recommandée)
 
-La V1.0 ajoute un premier cycle perception → état HUD → décision → action contrôlée :
+Télécharge le dépôt, puis double-clique sur **INSTALLER_ET_LANCER.bat**. Le script crée l'environnement Python local, installe les dépendances et ouvre l'interface graphique.
 
-- perception colorimétrique des zones de vie et de mana, à partir de régions (ROI) configurées par l'utilisateur ;
-- estimation relative (pas une lecture exacte des orbes) et vérification de validité avant toute décision ;
-- politique explicable de potion de vie / mana avec seuils et cooldown ;
-- contrôleur clavier à liste blanche, limité aux touches configurées ;
-- activation des inputs désactivée par défaut, confirmation interactive `ARM` requise ;
-- aucune action si Diablo II n'est pas la fenêtre au premier plan ;
-- tests unitaires du moteur de décision.
+Au lancement suivant, le même fichier relance directement l'application sans réinstaller les dépendances.
 
-**Important :** cette V1 n'est pas encore un bot autonome complet. Elle ne reconnaît pas encore les monstres, les objets, les compétences, les immunités ou les zones. Elle ne déplace pas le personnage, n'attaque pas et ne clique pas. La première action contrôlée est l'appui ponctuel sur une touche de potion, après calibration et armement explicite.
+L'interface propose :
+- un tableau de bord avec aperçu en direct de la fenêtre D2R ;
+- démarrage et arrêt de l'observation ;
+- calibration des zones de vie et de mana en dessinant des rectangles à la souris ;
+- affichage des estimations HUD et de l'état de détection de la fenêtre ;
+- une page d'aide et de diagnostic.
 
-## Architecture
+**Cette interface est en observation uniquement : elle n'envoie aucune touche ni aucun clic au jeu.** La calibration est stockée localement dans `data/agent_config.json`.
 
-```text
-D2R-IA/
-├── d2r_agent/
-│   ├── agent.py        # boucle V1 supervisée (CLI)
-│   ├── hud.py          # perception HUD par ROI et couleurs
-│   ├── decision.py     # politique de potion et cooldown
-│   ├── controller.py   # contrôleur clavier à liste blanche
-│   ├── app.py          # interface de collecte V0.3
-│   ├── observer.py     # capture écran MSS
-│   ├── vision.py       # mesures visuelles générales
-│   ├── focus.py        # vérification de la fenêtre D2R active
-│   ├── input_recorder.py
-│   ├── storage.py
-│   └── config.py
-├── tests/
-│   └── test_decision.py
-├── config.example.json
-├── main.py
-└── requirements.txt
-```
+## Installation manuelle (optionnelle)
 
-## Installation (Windows 11)
-
-Python 3.11 recommandé.
+Python 3.11 (64 bits) recommandé :
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+python -m d2r_agent.app
 ```
 
-## Lancer le collecteur historique
+## État du projet
 
-```powershell
-python main.py
-```
+Le projet comprend également une première politique déterministe de potions, des tests unitaires et un moteur de classement de zones de farming. La reconnaissance des monstres, des objets, la navigation et le farming autonome restent à développer.
 
-Le collecteur conserve les deux modes : « Observer seulement » et « Apprendre de mon gameplay ». En mode apprentissage, les événements clavier/souris sont enregistrés uniquement lorsque Diablo II est la fenêtre active.
+## Contraintes techniques
 
-## Lancer l'agent V1
-
-```powershell
-python -m d2r_agent.agent
-```
-
-Au premier lancement, l'agent crée `data/agent_config.json`. Par défaut, les ROI HUD ne sont pas configurées et les actions sont désactivées : le programme reste donc en observation.
-
-### 1. Calibrer les zones HUD
-
-Dans `data/agent_config.json`, renseigne `health_roi` et `mana_roi`. Chaque ROI est un rectangle normalisé par rapport à la capture du moniteur :
-
-- `x` et `y` : coin supérieur gauche entre `0` et `1` ;
-- `width` et `height` : largeur et hauteur entre `0` et `1`.
-
-Exemple de structure (les coordonnées ci-dessous sont fictives et doivent être calibrées sur ta résolution et ton interface) :
-
-```json
-{
-  "health_roi": {"x": 0.02, "y": 0.78, "width": 0.15, "height": 0.20},
-  "mana_roi": {"x": 0.83, "y": 0.78, "width": 0.15, "height": 0.20}
-}
-```
-
-Les valeurs doivent couvrir les orbes sans englober trop d'éléments de décor. Le détecteur mesure la proportion de pixels rouges/bleus dans chaque zone ; il s'agit d'une estimation visuelle et non d'un pourcentage officiel du jeu. Si une zone n'est pas reconnue avec assez de pixels, aucune action ne sera déclenchée.
-
-### 2. Vérifier en observation
-
-Lance d'abord `python -m d2r_agent.agent` sans `--arm`. Vérifie les valeurs `Vie` et `Mana` dans plusieurs situations (orbes pleines, partiellement vides, après consommation de potion). Ajuste les ROI et `min_color_pixels` si nécessaire.
-
-### 3. Configurer puis armer les potions
-
-Dans la section `actions` :
-
-- `enabled` : doit être mis à `true` pour autoriser la politique ;
-- `health_threshold` / `mana_threshold` : seuils de déclenchement entre `0` et `1` ;
-- `health_key` / `mana_key` : touches correspondant aux raccourcis de potions dans le jeu ;
-- `allowed_keys` : liste blanche des seules touches que le contrôleur a le droit d'envoyer ;
-- `cooldown_seconds` : délai minimal entre deux déclenchements du même type.
-
-Quand les mesures sont validées et les raccourcis vérifiés, lance :
-
-```powershell
-python -m d2r_agent.agent --arm
-```
-
-L'agent demande de taper exactement `ARM`. Toute autre réponse laisse le programme en observation. `Ctrl+C` arrête la boucle. Ne l'arme pas avant d'avoir vérifié les zones et les touches en mode observation.
-
-## Tests
-
-```powershell
-python -m unittest discover -s tests -v
-```
-
-Les tests couvrent les actions désactivées, les mesures incertaines, l'absence de calibration, les seuils et le cooldown. Ils ne remplacent pas un test réel sur la configuration Windows/Diablo II.
-
-## Données et confidentialité
-
-- `data/agent_config.json` : configuration locale et calibration HUD ;
-- `data/observations.sqlite3` : observations et événements du collecteur ;
-- `data/samples/` : captures d'apprentissage.
-
-Le dossier `data/`, les captures et les bases sont exclus de Git. Vérifie toujours le contenu de l'écran capturé avant de lancer une session.
-
-## Feuille de route
-
-- [x] V0.1–V0.3 : capture, interface et collecte synchronisée des inputs
-- [x] V1.0 : perception HUD calibrable, décisions de potions supervisées, garde-fous et tests
-- [ ] V1.1 : outil de calibration visuelle des ROI et diagnostic de confiance
-- [ ] V1.2 : reconnaissance des éléments HUD (compétences, expérience, effets) et OCR optionnel
-- [ ] V1.3 : détection d'objets/monstres via modèle local entraînable et jeu de données annoté
-- [ ] V2.0 : planification tactique et actions plus riches, toujours testées et contrôlées
-
-## Licence
-
-MIT — voir [LICENSE](LICENSE).
+- Pas de lecture mémoire du processus.
+- Pas d'injection, DLL ou interception réseau.
+- Pas de lecture des fichiers internes du jeu.
+- Pas d'actions de jeu dans cette version de l'interface.
+- Les données de calibration restent locales et ne sont pas publiées.

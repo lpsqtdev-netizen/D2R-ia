@@ -1,0 +1,3 @@
+# Optional visual model inference and training. Not required for the base agent.
+-r requirements.txt
+ultralytics>=8.3,<9
