@@ -1,68 +1,25 @@
-# Démarrage rapide — D2R-IA
+# Guide de test — interface graphique D2R-IA
 
-## 1. Installation (Windows 10/11)
+## Lancement simple (Windows)
 
-Installe Python 3.11 (64 bits), coche l'ajout de Python au PATH, puis ouvre PowerShell dans le dossier du dépôt :
+1. Télécharge la branche `development/javazon-farming-engine` depuis GitHub (Code → Download ZIP), puis décompresse-la.
+2. Installe Python 3.11 en 64 bits si ce n'est pas déjà fait.
+3. Double-clique sur `INSTALLER_ET_LANCER.bat`.
+4. Au premier lancement, le script crée l'environnement Python et installe les bibliothèques. L'interface s'ouvre ensuite.
+5. Pour les lancements suivants, double-clique à nouveau sur le même fichier.
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+## Utilisation
 
-Si PowerShell bloque l'activation de l'environnement, utilise cette commande pour la session en cours :
+- **Tableau de bord** : démarre/arrête l'observation, visualise la fenêtre du jeu et les estimations vie/mana.
+- **Calibration HUD** : sélectionne « orbe de vie », trace un rectangle autour de sa partie colorée, puis fais la même chose pour le mana.
+- **Aide & diagnostic** : parcours de test et conseils si le jeu n'est pas détecté ou si une mesure reste indisponible.
 
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
-```
+Laisse Diablo II: Resurrected ouvert en mode fenêtré ou sans bordure. L'interface peut rester visible par-dessus le jeu : place-la dans un coin qui ne masque pas les orbes. L'image capturée correspond aux pixels visibles du bureau ; toute fenêtre qui recouvre une partie du jeu apparaîtra donc aussi dans l'aperçu. Pour une capture sans recouvrement, utilise un second écran.
 
-## 2. Vérifier la capture seule (aucune touche envoyée)
+La calibration est conservée dans `data/agent_config.json`.
 
-Lance Diablo II: Resurrected en mode fenêtré ou sans bordure. Place le jeu au premier plan, puis :
+## Sécurité et limites
 
-```powershell
-python -m d2r_agent.bot
-```
+Cette interface est un outil de test en observation seule. Elle n'envoie aucune touche ni aucun clic, ne lit pas la mémoire du jeu et n'utilise ni injection, ni DLL, ni accès aux fichiers internes.
 
-La fenêtre de prévisualisation doit montrer le jeu. Q ou Échap ferme l'observateur. Cette commande n'envoie aucune touche au jeu.
-
-## 3. Calibrer les orbes
-
-Toujours avec D2R au premier plan :
-
-```powershell
-python -m d2r_agent.agent --calibrate
-```
-
-Une image de la fenêtre du jeu s'ouvre. Sélectionne à la souris la zone colorée de l'orbe de vie, valide avec Entrée, puis fais la même chose pour le mana. Échap annule une sélection. La calibration est sauvegardée dans `data/agent_config.json`.
-
-Conseils :
-- sélectionne la zone intérieure colorée de l'orbe, sans le cadre décoratif ;
-- évite d'inclure les chiffres, les boutons ou le décor ;
-- garde la même résolution et la même disposition HUD après calibration.
-
-## 4. Tester les mesures en mode observation
-
-```powershell
-python -m d2r_agent.agent
-```
-
-Le terminal affiche les estimations de vie et de mana. Fais varier les orbes (sans te mettre en danger) et vérifie que les valeurs suivent leur remplissage. Si une valeur reste `n/a`, recommence la calibration. La capture est limitée au rectangle de la fenêtre D2R lorsqu'elle est au premier plan.
-
-Arrêt : Ctrl+C dans le terminal.
-
-## 5. Tests automatiques hors jeu
-
-```powershell
-python -m unittest discover -s tests -v
-```
-
-Ces tests valident la logique de décision, pas la reconnaissance réelle de ton HUD.
-
-## Sécurité — ne pas activer les commandes pour ce premier essai
-
-Les actions sont désactivées par défaut. **Ne lance pas `--arm` pour ce premier test.** La calibration et le mode observation ne pressent aucune touche et ne cliquent pas dans le jeu.
-
-Le moteur actuel sait uniquement estimer les orbes et tester la politique de potions. Il ne reconnaît pas encore les monstres, ne lance pas Lightning Fury ou Charged Strike et ne fait pas de farming autonome. Aucune lecture mémoire, injection, DLL ou accès aux fichiers internes du jeu n'est utilisé.
+Elle mesure seulement la couleur dans les zones HUD que tu as sélectionnées. Elle ne reconnaît pas encore les monstres ou les objets et ne joue pas automatiquement.
